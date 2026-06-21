@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>世界杯知识库 · 查询与对照 · cn-pc-worldcup</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: #f0f5f7;
+            color: #1d2c3a;
+            line-height: 1.7;
+            padding: 1.2rem 1rem 2.5rem;
+        }
+        .wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+        /* 蓝绿点缀基调 */
+        .accent-badge {
+            display: inline-block;
+            background: #167b82;
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            padding: 0.2rem 0.9rem;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+        a {
+            color: #10696f;
+            text-decoration: none;
+            border-bottom: 1px dashed #78bcc0;
+            transition: border 0.2s, background 0.2s;
+        }
+        a:hover, a:focus {
+            border-bottom: 2px solid #0c555b;
+            background: #e0f0f0;
+            border-radius: 2px;
+        }
+        /* 卡片网格 */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+            margin: 1.8rem 0;
+        }
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 1.4rem 1.2rem 1.6rem;
+            box-shadow: 0 4px 10px rgba(0, 30, 35, 0.05), 0 1px 3px rgba(0, 20, 25, 0.06);
+            border-left: 4px solid #3cafb5;
+            transition: box-shadow 0.25s, transform 0.15s;
+        }
+        .card:hover {
+            box-shadow: 0 8px 18px rgba(24, 120, 130, 0.10);
+            transform: translateY(-2px);
+        }
+        .card h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #12565c;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .card h3::before {
+            content: "📋";
+            font-size: 1.1rem;
+            opacity: 0.8;
+        }
+        .card p, .card li {
+            font-size: 0.95rem;
+            color: #1e3640;
+        }
+        .card ul {
+            list-style: none;
+            padding-left: 0.2rem;
+        }
+        .card li {
+            padding: 0.2rem 0 0.2rem 1.2rem;
+            position: relative;
+        }
+        .card li::before {
+            content: "·";
+            font-weight: 700;
+            color: #249197;
+            position: absolute;
+            left: 0.1rem;
+        }
+        .info-note {
+            background: #d9eef0;
+            border-radius: 40px;
+            padding: 0.5rem 1.2rem 0.5rem 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #0a464d;
+            margin: 0.25rem 0 0.2rem;
+            gap: 0.4rem;
+            border: 1px solid #b5dadd;
+        }
+        .hero-tagline {
+            margin: 1rem 0 0.6rem;
+            font-size: 1rem;
+            background: rgba(60, 175, 181, 0.08);
+            padding: 0.8rem 1rem 0.9rem;
+            border-radius: 40px;
+            border: 1px solid #c3e2e5;
+            color: #1a4f55;
+        }
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 650;
+            letter-spacing: -0.01em;
+            color: #093f45;
+            margin-top: 0.1rem;
+            margin-bottom: 0.2rem;
+            line-height: 1.2;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.3rem 0.6rem;
+        }
+        h1 small {
+            font-weight: 400;
+            font-size: 0.95rem;
+            color: #3d6f74;
+            background: #d3eaec;
+            padding: 0 0.8rem;
+            border-radius: 30px;
+            line-height: 1.8;
+        }
+        .subhead {
+            font-size: 1rem;
+            color: #2b5b62;
+            margin-bottom: 0.75rem;
+            border-left: 4px solid #449ea6;
+            padding-left: 0.9rem;
+            background: #f6fbfc;
+            border-radius: 0 12px 12px 0;
+        }
+        .faq-mini {
+            margin-top: 2rem;
+            border-top: 2px solid #cde4e7;
+            padding-top: 1.2rem;
+        }
+        .faq-item {
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 14px;
+            padding: 0.7rem 1.1rem 0.9rem;
+            box-shadow: 0 2px 6px rgba(0, 40, 45, 0.02);
+            border: 1px solid #dcedef;
+        }
+        .faq-item strong {
+            color: #105f66;
+            display: block;
+            margin-bottom: 0.2rem;
+            font-weight: 600;
+        }
+        .faq-item p {
+            font-size: 0.93rem;
+            color: #1c3e45;
+        }
+        .footer-note {
+            margin-top: 2.8rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #50767b;
+            border-top: 1px solid #d0e3e5;
+            padding-top: 1.8rem;
+        }
+        .inline-link-wrap {
+            background: #e6f3f5;
+            padding: 0.7rem 1.2rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin: 0.4rem 0 0.2rem;
+        }
+        /* 响应式 */
+        @media (min-width: 540px) {
+            .grid-cards {
+                grid-template-columns: 1fr 1fr;
+            }
+            body {
+                padding: 1.8rem 2rem 3rem;
+            }
+            h1 {
+                font-size: 2.4rem;
+            }
+        }
+        @media (min-width: 820px) {
+            .grid-cards {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+            .card {
+                padding: 1.6rem 1.4rem 1.8rem;
+            }
+        }
+        @media (max-width: 400px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+            .hero-tagline {
+                font-size: 0.9rem;
+            }
+            .card h3 {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <!-- 标题区 / 知识库入口感 -->
+    <span class="accent-badge">📖 知识库 · 对照查询</span>
+    <h1>
+        世界杯资料指引
+        <small>日常参考 · 延伸阅读</small>
+    </h1>
+    <div class="subhead">
+        从赛事历程、赛制对照到文化记录——一个随手可查的信息汇集。
+    </div>
+
+    <!-- 简短介绍 + 链接自然嵌入 -->
+    <div class="hero-tagline">
+        🏆 如果你在找历届冠军、赛区分布、规则演变或经典瞬间，这里整理了一份结构化条目。
+        关于 <a href="https://cn-pc-worldcup.com">世界杯</a> 的基础事实、对照表和观察角度，都放在下方卡片中。
+        页面保持轻量，方便在手机和桌面间快速翻阅。
+    </div>
+
+    <!-- 网格卡片 · 知识库区域 -->
+    <div class="grid-cards">
+        <div class="card">
+            <h3>赛事结构速览</h3>
+            <ul>
+                <li>32 支决赛圈队伍（2026年起扩军至48队）</li>
+                <li>小组赛 + 淘汰赛，共 64 场</li>
+                <li>卫冕冠军自动晋级 (2022起取消)</li>
+                <li>各大洲名额：欧洲、南美、亚洲、非洲等按比例分配</li>
+            </ul>
+            <div class="info-note">⏳ 最新分配方案可对照查阅</div>
+        </div>
+        <div class="card">
+            <h3>历届冠军一览</h3>
+            <ul>
+                <li>巴西 — 5次 (1958,1962,1970,1994,2002)</li>
+                <li>德国 — 4次 (1954,1974,1990,2014)</li>
+                <li>意大利 — 4次 (1934,1938,1982,2006)</li>
+                <li>阿根廷 — 3次 (1978,1986,2022)</li>
+                <li>法国、乌拉圭各2次；英格兰、西班牙各1次</li>
+            </ul>
+            <div class="info-note">🏅 截止2022卡塔尔</div>
+        </div>
+        <div class="card">
+            <h3>记录与数据对照</h3>
+            <ul>
+                <li>总进球最多：米洛斯拉夫·克洛泽 (16球)</li>
+                <li>单届进球纪录：方丹 (13球, 1958)</li>
+                <li>出场最多：梅西 (26场)</li>
+                <li>最年长冠军成员：迪诺·佐夫 (40岁)</li>
+                <li>观众总数最高：1994美国 (358万+)</li>
+            </ul>
+            <div class="info-note">📊 数据截至2022年</div>
+        </div>
+        <div class="card">
+            <h3>赛制演变节点</h3>
+            <ul>
+                <li>1930-1978: 纯淘汰/小组+淘汰混合</li>
+                <li>1982: 扩至24队，引入复赛小组</li>
+                <li>1998: 扩至32队，沿用至今</li>
+                <li>2026: 扩至48队，小组+附加赛</li>
+                <li>点球大战：1978年首次引入淘汰赛</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>延伸阅读角度</h3>
+            <ul>
+                <li>⚽ 战术风格变迁 (WM→全攻全守→传控)</li>
+                <li>🌍 东道主与各大洲轮换规则</li>
+                <li>📅 预选赛进程与洲际附加赛</li>
+                <li>🏟️ 经典比赛与逆转时刻</li>
+                <li>📖 规则修改对比赛的影响 (越位、换人、VAR)</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>常见查询提示</h3>
+            <ul>
+                <li>历届决赛比分、举办国、最佳射手</li>
+                <li>金球奖／金靴奖／最佳年轻球员</li>
+                <li>小组赛抽签分档规则</li>
+                <li>官方比赛用球与主题曲</li>
+                <li>电视转播与版权区域</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 提示区 / 使用说明 -->
+    <div style="background: #e5f3f5; border-radius: 24px; padding: 1rem 1.2rem 1.2rem; margin: 1rem 0 1.8rem;">
+        <p style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1rem; font-size: 0.95rem; margin-bottom: 0.3rem;">
+            <span style="background: #1d7e86; color: white; padding: 0.15rem 0.7rem; border-radius: 30px; font-weight: 500;">💡 提示</span>
+            <span>卡片内容为简明对照，深度数据与最新变化建议参考权威来源。</span>
+        </p>
+        <p style="font-size: 0.9rem; color: #1b5159; margin-top: 0.2rem;">
+            📌 如果你需要查询特定年份、球队或规则细节，可以将本页作为起点，再定向到更详细的资料库。
+            页面中提到的 <a href="https://cn-pc-worldcup.com">世界杯</a> 相关内容可提供更多赛程、统计与背景。
+        </p>
+    </div>
+
+    <!-- FAQ 摘要区 (目录感) -->
+    <div class="faq-mini">
+        <span class="accent-badge" style="background: #0f6d74;">❓ 常见疑问摘要</span>
+        <div class="faq-item">
+            <strong>🔹 世界杯多久举办一次？</strong>
+            <p>每四年一届，由国际足联组织。下一届将于2026年由美国、加拿大、墨西哥联合举办。</p>
+        </div>
+        <div class="faq-item">
+            <strong>🔹 各大洲名额如何确定？</strong>
+            <p>根据各大洲足球水平及会员数量，由国际足联理事会分配。2026年扩军后，亚洲获8.5席、非洲9.5席、欧洲16席等。</p>
+        </div>
+        <div class="faq-item">
+            <strong>🔹 哪里可以查到完整的预选赛赛程？</strong>
+            <p>各洲足联官网均会发布，国际足联官网也提供整合页面。你也可以在<a href="https://cn-pc-worldcup.com">世界杯</a>相关信息区域找到各阶段对阵。</p>
+        </div>
+        <div class="faq-item">
+            <strong>🔹 VAR（视频助理裁判）何时引入？</strong>
+            <p>2018年俄罗斯世界杯首次全面启用VAR系统，后续规则持续微调，包括半自动越位技术（2022年启用）。</p>
+        </div>
+    </div>
+
+    <!-- 相关信息区 -->
+    <div style="margin-top: 2rem; background: white; border-radius: 20px; padding: 1rem 1.2rem 1.4rem; border: 1px solid #c8e2e5;">
+        <h3 style="color: #12565c; font-weight: 600; font-size: 1.05rem; margin-bottom: 0.5rem;">📎 相关信息与工具</h3>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.8rem 1.6rem;">
+            <span style="background: #e5f0f1; padding: 0.15rem 0.8rem; border-radius: 30px;">🏆 历届冠军列表</span>
+            <span style="background: #e5f0f1; padding: 0.15rem 0.8rem; border-radius: 30px;">⚽ 射手榜与金靴</span>
+            <span style="background: #e5f0f1; padding: 0.15rem 0.8rem; border-radius: 30px;">📅 2026预选赛日历</span>
+            <span style="background: #e5f0f1; padding: 0.15rem 0.8rem; border-radius: 30px;">🌐 东道主历史</span>
+            <span style="background: #e5f0f1; padding: 0.15rem 0.8rem; border-radius: 30px;">📊 观众与收视数据</span>
+        </div>
+        <p style="font-size: 0.9rem; color: #1c4f56; margin-top: 0.8rem;">
+            🌱 本知识库以整理和对照为出发点，不定期补充细节。如需更系统的内容，可直接访问 <a href="https://cn-pc-worldcup.com">世界杯</a> 相关页面。
+        </p>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer-note">
+        <span>知识库入口 · 非官方资料汇集 · 信息仅供参考</span><br>
+        <span style="opacity: 0.6;">内容基于公开数据整理，2025年4月</span>
+    </div>
+</div>
+</body>
+</html>
