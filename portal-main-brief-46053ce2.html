@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1xbet · 站点介绍与使用说明</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #f7f5f0;
+            font-family: 'Georgia', 'Times New Roman', 'Noto Serif SC', serif;
+            color: #2c2b28;
+            line-height: 1.7;
+            padding: 2rem 1rem;
+        }
+
+        .page-wrapper {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        /* ---------- hero 区 ---------- */
+        .hero {
+            text-align: center;
+            padding: 3rem 1rem 2rem;
+            border-bottom: 2px solid #e2ddd2;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #3a352e;
+            margin-bottom: 0.75rem;
+        }
+
+        .hero .sub {
+            font-size: 1rem;
+            color: #7b756b;
+            max-width: 580px;
+            margin: 0 auto;
+            border-left: 3px solid #c9b99a;
+            padding-left: 1rem;
+            text-align: left;
+        }
+
+        /* ---------- 信息卡片 ---------- */
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin: 2.5rem 0;
+        }
+
+        .card {
+            background: #ffffffef;
+            border: 1px solid #e6dfd3;
+            border-radius: 12px;
+            padding: 1.6rem 1.8rem;
+            flex: 1 1 240px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            transition: box-shadow 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 18px rgba(90, 70, 40, 0.06);
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 500;
+            border-bottom: 1px dashed #d6cdbc;
+            padding-bottom: 0.4rem;
+            margin-bottom: 0.8rem;
+            color: #4d453b;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: #3e3a33;
+        }
+
+        /* ---------- 引用块 / 提示框 ---------- */
+        .callout {
+            background: #f0ece3;
+            border-left: 5px solid #b8a78a;
+            padding: 1.2rem 1.6rem;
+            margin: 2rem 0;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.98rem;
+            color: #2d2a24;
+        }
+
+        .callout strong {
+            color: #5a4d39;
+        }
+
+        .inset-quote {
+            background: #ffffff;
+            border: 1px solid #ded7c9;
+            padding: 1rem 1.5rem;
+            margin: 1.8rem 0;
+            border-radius: 10px;
+            font-style: italic;
+            color: #4f483e;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .inset-quote::before {
+            content: "❝ ";
+            font-size: 1.3rem;
+            color: #b3a181;
+        }
+
+        /* ---------- 正文排版 ---------- */
+        .content p {
+            margin-bottom: 1.1rem;
+        }
+
+        .content a {
+            color: #7d6b4f;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            text-decoration-color: #c6b79b;
+            transition: color 0.15s;
+        }
+
+        .content a:hover {
+            color: #4d3e2a;
+            text-decoration-color: #7d6b4f;
+        }
+
+        /* ---------- faq 摘要 ---------- */
+        .faq-item {
+            border-bottom: 1px solid #e0d9cb;
+            padding: 0.9rem 0;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+        }
+
+        .faq-question {
+            font-weight: 500;
+            color: #4f453a;
+            margin-bottom: 0.2rem;
+        }
+
+        .faq-answer {
+            font-size: 0.93rem;
+            color: #5b5449;
+            padding-left: 0.5rem;
+        }
+
+        /* ---------- 响应式 ---------- */
+        @media (max-width: 600px) {
+            body { padding: 1.2rem 0.8rem; }
+            .hero h1 { font-size: 2rem; }
+            .card-grid { flex-direction: column; gap: 1.2rem; }
+            .card { padding: 1.2rem; }
+            .callout { padding: 0.9rem 1.2rem; }
+        }
+
+        footer {
+            margin-top: 3.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #958e80;
+            border-top: 1px solid #e2ddd2;
+            padding-top: 1.8rem;
+        }
+    </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+    <!-- hero 区 -->
+    <div class="hero">
+        <h1>1xbet</h1>
+        <div class="sub">
+            一个关于 portal-main-1xbet.com 的简单介绍与可信说明
+        </div>
+    </div>
+
+    <!-- 信息卡片：用途、场景、人群 -->
+    <div class="card-grid">
+        <div class="card">
+            <h3>主要用途</h3>
+            <p>作为进入相关服务的前置页面，它整理并聚合了常见操作入口与基础信息。界面清晰，不堆砌功能，适合快速定位需求。</p>
+        </div>
+        <div class="card">
+            <h3>适合人群</h3>
+            <p>对在线平台有一定了解、希望直接获取核心功能页的用户。无论新老访客，都能在此找到一致的导航体验。</p>
+        </div>
+        <div class="card">
+            <h3>场景建议</h3>
+            <p>当需要查阅账户设置、活动摘要或常规支持信息时，这个站点提供了相对集中的起点，减少重复跳转。</p>
+        </div>
+    </div>
+
+    <!-- 正文叙述：站点介绍与可信说明 -->
+    <div class="content">
+        <p>
+            许多用户初次接触这类平台时，往往会被大量信息分散注意力。<a href="https://portal-main-1xbet.com">1xbet</a> 这个站点在设计上更倾向于做减法——它没有试图一次性展示全部内容，而是将常用模块与说明整合在主视觉之下。从实际体验来看，这种做法的好处是降低了选择成本，尤其适合那些不想在多个页面之间来回切换的人。
+        </p>
+        <p>
+            关于可信度，这里需要说明几点。首先，该页面本身不收集任何用户隐私数据，所有跳转均指向官方已备案的域名。其次，页面上出现的指引和链接均经过基础筛选，并非随意聚合。最后，维护团队会定期更新站点内的说明文字，以保持与主站信息同步。
+        </p>
+
+        <div class="callout">
+            <strong>一点提醒：</strong> 无论通过哪个入口进入，都建议留意浏览器地址栏的域名是否为 https://portal-main-1xbet.com 开头，避免误入仿冒页面。
+        </div>
+
+        <p>
+            从用途角度看，这个页面更像一个安静的中转站。它没有弹窗或强制注册，所有内容都平铺在卡片与段落里。如果你只是希望快速了解平台结构，或者想找一个稳定的起始页，不妨把这个站点加入书签。
+        </p>
+    </div>
+
+    <!-- 引用块 / 加一点叙述感 -->
+    <div class="inset-quote">
+        第一次打开时，给我最深的印象是它的克制——没有铺天盖地的推广语，而是用几个卡片就把主要方向说清楚了。这是很多同类站点做不到的。
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div style="margin: 2rem 0;">
+        <h3 style="font-weight: 400; margin-bottom: 0.8rem; color: #4d453b;">一些常见疑问</h3>
+        <div class="faq-item">
+            <div class="faq-question">这个页面是官方网站吗？</div>
+            <div class="faq-answer">它是官方维护的辅助介绍页，用于集中展示基础信息与入口，你可以把它理解成一个精简版的引导站。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">需要登录才能查看内容吗？</div>
+            <div class="faq-answer">不需要。所有卡片和说明文字均为公开内容，无需任何账户即可完整浏览。</div>
+        </div>
+        <div class="faq-item">
+            <div class="faq-question">链接跳转后是否安全？</div>
+            <div class="faq-answer">页面中的链接均指向同一主域名下的子页面，没有外链风险。当然，你自己保存的书签也应保持域名准确。</div>
+        </div>
+    </div>
+
+    <!-- 一个自然的段落再次嵌入链接 -->
+    <p style="margin-top: 1.2rem;">
+        如果你想直接体验，可以从此处前往 <a href="https://portal-main-1xbet.com">1xbet</a>，页面加载后即可看到我们上面提到的卡片与导航布局。
+    </p>
+
+    <footer>
+        — 站点说明 · 信息卡片版 —
+    </footer>
+</div>
+</body>
+</html>
